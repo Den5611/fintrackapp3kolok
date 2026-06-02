@@ -1,0 +1,34 @@
+import 'package:fin_tracker/services/dollar_api_services.dart';
+import 'package:flutter/foundation.dart';
+
+class CurrencyProvider with ChangeNotifier {
+  double _dollarCourse = 0.0;
+  bool _isLoading = true;
+
+  double get dollarCourse => _dollarCourse;
+  bool get isLoading => _isLoading;
+
+  Future<void> fetchCurrency() async {
+    if (_dollarCourse > 0.0 && _dollarCourse != 89.0) return;
+
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final apiService = DollarApiService();
+      _dollarCourse = await apiService.getDollarCourse();
+    } catch (_) {
+      if (_dollarCourse == 0.0) {
+        _dollarCourse = 89.0;
+      }
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  double convertToUsd(double kgsAmount) {
+    if (_dollarCourse <= 0) return 0.0;
+    return kgsAmount / _dollarCourse;
+  }
+}
