@@ -10,7 +10,7 @@ class DollarApiService {
       options: Options(
         headers: {
           'Authorization':
-              'Bearer nQpMrDZmuGgGMFjd2kjfzl3m2VY1geRPzaWZHaIh968021b8',
+              'Bearer  ',
         },
       ),
     );
